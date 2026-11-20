@@ -1,0 +1,41 @@
+services:
+  - type: web
+    name: ilan-radar
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: starter
+    region: frankfurt
+    healthCheckPath: /healthz
+    autoDeploy: true
+    disk:
+      name: ilan-radar-sqlite-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: DATABASE_URL
+        value: sqlite:////var/data/ilan_takip.db
+      - key: DB_PATH
+        value: /var/data/ilan_takip.db
+      - key: IMAP_HOST
+        value: imap.gmail.com
+      - key: IMAP_PORT
+        value: "993"
+      - key: IMAP_FOLDER
+        value: INBOX
+      - key: IMAP_MARK_SEEN
+        value: "false"
+      - key: IMAP_LOOKBACK_DAYS
+        value: "3"
+      - key: TZ
+        value: Europe/Istanbul
+      # Gizli anahtarlar güvenlik gereği repoya yazılmaz; Render Dashboard'dan girilir:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: IMAP_EMAIL
+        sync: false
+      - key: IMAP_APP_PASSWORD
+        sync: false
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: TELEGRAM_CHAT_ID
+        sync: false

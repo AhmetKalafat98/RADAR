@@ -1,0 +1,6 @@
+{
+  "name": "İlan Radar — Emlak ve Araç Fırsat Takip Sistemi",
+  "description": "Sahibinden, Hepsiemlak, Emlakjet ve Arabam.com ilanlarını saatlik takip eden, SQLite emsal karşılaştırması ve Gemini AI analizi yapan otomasyon mimarisi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
